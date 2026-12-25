@@ -1,0 +1,46 @@
+@{
+    string nav = ViewData["Nav"] as string ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>@ViewData["Title"] – NetFlow Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='28' fill='%23f28c28'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E">
+@await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+<div class="app">
+
+    <aside id="side">
+        <div class="logo"><em data-i="wifi"></em>NetFlow</div>
+
+        <div class="sec">Main</div>
+        <a class="nav @(nav == "dashboard" ? "on" : "")" href="/admin/dashboard" data-i="home">Dashboard</a>
+        <a class="nav @(nav == "customers" ? "on" : "")" href="/admin/customers" data-i="users">Customers</a>
+        <a class="nav @(nav == "billing" ? "on" : "")" href="/admin/billing" data-i="card">Billing <span></span></a>
+        <a class="nav @(nav == "packages" ? "on" : "")" href="/admin/packages" data-i="box">Packages</a>
+        <a class="nav @(nav == "requests" ? "on" : "")" href="/admin/requests" data-i="users">Requests</a>
+        <div class="sec">Network</div>
+        <a class="nav @(nav == "complaints" ? "on" : "")" href="/admin/complaints" data-i="chat">Complaints <span></span></a>
+        <a class="nav @(nav == "reports" ? "on" : "")" href="/admin/reports" data-i="chart">Reports</a>
+        <div class="sec">Account</div>
+        <a class="nav" href="/logout" data-i="back">Log out</a>
+    </aside>
+
+    <main>
+        @RenderBody()
+        @await Html.PartialAsync("~/Views/Shared/_SiteAbout.cshtml")
+
+    </main>
+
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+@{ ViewData["Title"] = "Verify"; }
+<div class="card form">
+  <h1>Enter the code</h1>
+  <p class="muted">We sent a 6-digit code to @ViewBag.Email. It is valid for <b id="timer"></b>.</p>
+  <form asp-action="Verify" method="post">
+    <label>Code<input name="code" class="code-input" inputmode="numeric" maxlength="6" required autofocus /></label>
+    <button class="btn" type="submit">Verify</button>
+  </form>
+  <form asp-action="Resend" method="post"><button id="resend" class="btn ghost" type="submit">Resend code</button></form>
+  <p class="muted hint"><a asp-action="ChangeEmail">Change email</a></p>
+</div>
+<script>
+  var left = @((int)ViewBag.SecondsLeft), wait = @((int)ViewBag.ResendWait);
+  var timer = document.getElementById("timer"), resend = document.getElementById("resend");
+  function tick() {
+    if (left > 0) left--;
+    if (wait > 0) wait--;
+    timer.textContent = left > 0 ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : "0:00 (expired)";
+    resend.disabled = wait > 0;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>

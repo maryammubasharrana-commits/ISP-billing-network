@@ -1,0 +1,35 @@
+@* Top bar for the customer pages: Back, About, Plans, Support, Help Center, search and the customer's name. *@
+@{
+    string who = ViewData["Name"] as string;
+}
+<header class="navbar">
+    <a class="logo-section" href="/">
+        <span class="logo-img">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">NET<b>FLOW</b></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+        <a href="#" data-back>Back</a>
+        <a href="/">Home</a>
+        <a href="/customer/dashboard">My account</a>
+        <a href="/about">About</a>
+        <a href="/plans">Plans</a>
+        <a href="/support">Support</a>
+        <a href="/help">Help Center</a>
+    </nav>
+
+    <form class="search-box" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search this page" aria-label="Search this page">
+        <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(who))
+    {
+        <span class="user-chip">@who</span>
+        <a class="sign-btn" href="/logout">Sign out</a>
+    }
+</header>

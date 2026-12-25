@@ -1,0 +1,16 @@
+@{
+    string role = (string)ViewBag.Role ?? "Customer";
+    bool admin = role == "Admin";
+    ViewData["Title"] = admin ? "Admin sign in" : "Sign in";
+    ViewData["Role"] = role;
+    string loginUrl = admin ? "/admin-login" : "/customer-login";
+    string signupUrl = admin ? "/admin-signup" : "/customer-signup";
+}
+<form action="@loginUrl" method="post" class="card form">
+  <h1>@(admin ? "Admin sign in" : "Sign in")</h1>
+  <label>Email<input name="email" type="email" required /></label>
+  <label>Password<input name="password" type="password" required /></label>
+  <button class="btn" type="submit">Sign in</button>
+  <p class="muted hint"><a asp-action="ForgotPassword">Forgot password?</a><br />New here? <a href="@signupUrl">Sign up</a><br />
+    @if (admin) { <a href="/customer-login">Sign in as customer instead</a> } else { <a href="/admin-login">Sign in as admin instead</a> }</p>
+</form>

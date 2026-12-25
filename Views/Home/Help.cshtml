@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "Help Center | NetFlow ISP Billing";
+    ViewData["Page"] = "help";
+    ViewData["SearchHint"] = "Search help...";
+}
+@section Styles { <link rel="stylesheet" href="~/css/public/help.css" /> }
+@section Scripts { <script src="~/js/public/help.js"></script> }
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wifi" viewBox="0 0 100 100"><path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="73" r="6.5" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 100 100"><circle cx="43" cy="43" r="24" fill="none" stroke="currentColor" stroke-width="10"/><path d="M62 62L85 85" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 100 100"><path d="M15 50H82M56 22L84 50L56 78" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 100 100"><rect x="12" y="22" width="76" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="8"/><path d="M14 30L50 58L86 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 100 100"><rect x="28" y="10" width="44" height="80" rx="9" fill="none" stroke="currentColor" stroke-width="8"/><path d="M44 78H56" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="8"/><path d="M50 28V52L66 62" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-panel">
+            <span class="badge"><i></i>Help Center</span>
+            <h1>How can we <span class="accent-text">help you?</span></h1>
+            <p>Search our guides or fix a problem in a few steps.</p>
+            <form class="hero-search" id="heroSearch" role="search">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" id="faqSearch" placeholder="Search, e.g. OTP, bill slip, data left" aria-label="Search the help center" autocomplete="off">
+                <button type="submit" class="go">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content" id="faq">
+        <span class="eyebrow">Help articles</span>
+        <h2 class="section-title">Common questions</h2>
+
+        <div class="chips" role="group" aria-label="Filter">
+            <button class="chip on" data-cat="all">All</button>
+            <button class="chip" data-cat="account">Account</button>
+            <button class="chip" data-cat="data">Data</button>
+            <button class="chip" data-cat="billing">Billing</button>
+            <button class="chip" data-cat="complaints">Complaints</button>
+        </div>
+
+        <details class="faq" data-cat="account"><summary>How do I sign in?</summary><p>Select Sign In, choose Customer Portal, enter your username and password, then type the OTP code sent to your phone.</p></details>
+        <details class="faq" data-cat="account"><summary>I did not receive my OTP code.</summary><p>Wait one minute and request a new code. Check your phone signal and registered number. If it still fails, contact support.</p></details>
+        <details class="faq" data-cat="data"><summary>How do I check my remaining data?</summary><p>Sign in to your account. The dashboard shows your package, the data you used and the MBs left.</p></details>
+        <details class="faq" data-cat="billing"><summary>How do I get my bill slip?</summary><p>After your payment is confirmed, the slip is sent to your WhatsApp. Save it as proof of payment.</p></details>
+        <details class="faq" data-cat="billing"><summary>I paid, but my bill shows as unpaid.</summary><p>Updates can take a little time. After 24 hours, send your slip to support and we will correct it.</p></details>
+        <details class="faq" data-cat="complaints"><summary>How do I send and track a complaint?</summary><p>Sign in, describe the problem and send it. You get a complaint number, and the status moves from Received to In progress to Resolved.</p></details>
+
+        <div class="empty" id="faqEmpty" hidden>
+            <h3>No matching articles</h3>
+            <p>Try other keywords, or contact our team below.</p>
+        </div>
+    </section>
+
+    <!-- TROUBLESHOOTER -->
+    <section class="content" id="trouble">
+        <span class="eyebrow">Troubleshooter</span>
+        <h2 class="section-title">Fix a problem fast</h2>
+
+        <div class="tbox">
+            <div class="ttabs" role="tablist" aria-label="Problem type">
+                <button role="tab" class="ttab on" data-t="t1" aria-selected="true">No internet</button>
+                <button role="tab" class="ttab" data-t="t2" aria-selected="false">Slow speed</button>
+                <button role="tab" class="ttab" data-t="t3" aria-selected="false">Cannot sign in</button>
+            </div>
+            <ol class="tsteps on" id="t1">
+                <li><b>Restart your router.</b> Switch it off for 30 seconds, then on, and wait two minutes.</li>
+                <li><b>Check cables and account.</b> Cables should be firm, your bill paid and MBs remaining.</li>
+                <li><b>Still offline?</b> Send a complaint with your username.</li>
+            </ol>
+            <ol class="tsteps" id="t2">
+                <li><b>Check your data.</b> Some packages slow down when most data is used.</li>
+                <li><b>Move closer to the router</b> and disconnect extra devices.</li>
+                <li><b>Still slow?</b> Send a complaint and mention when it happens.</li>
+            </ol>
+            <ol class="tsteps" id="t3">
+                <li><b>Check your details.</b> Username and password are case sensitive.</li>
+                <li><b>Request a new OTP</b> after one minute and use the latest code.</li>
+                <li><b>Still blocked?</b> Contact support to verify your number.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="content" id="contact">
+        <div class="contact-band">
+            <div class="contact-intro">
+                <h2>Still need help?</h2>
+                <p>Keep your username ready when you contact us.</p>
+                <button class="btn-main" data-open>Sign In<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="contact-list">
+                <div class="c-item"><span class="ic"><svg viewBox="0 0 100 100"><use href="#i-mail"/></svg></span><div><small>Email</small><b>support@@netflow.example</b></div></div>
+                <div class="c-item"><span class="ic"><svg viewBox="0 0 100 100"><use href="#i-phone"/></svg></span><div><small>Phone &amp; WhatsApp</small><b>+92 000 0000000</b></div></div>
+                <div class="c-item"><span class="ic"><svg viewBox="0 0 100 100"><use href="#i-clock"/></svg></span><div><small>Office hours</small><b>Mon to Sat, 9 AM to 6 PM</b></div></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-row">
+        <div class="logo-section">
+            <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <span class="brand-name">NET<b>FLOW</b></span>
+        </div>
+        <nav aria-label="Footer">
+            <a href="/about">About</a>
+            <a href="/plans">Plans</a>
+            <a href="/support">Support</a>
+        </nav>
+        <small>&copy; 2026 NetFlow ISP Billing</small>
+    </div>
+</footer>

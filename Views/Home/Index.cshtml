@@ -1,0 +1,239 @@
+@{
+    ViewData["Title"] = "NetFlow ISP Billing";
+    ViewData["Page"] = "home";
+}
+@section Styles { <link rel="stylesheet" href="~/css/public/index.css" /> }
+@section Scripts { <script src="~/js/public/index.js"></script> }
+
+<!-- ICONS (reused below with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <symbol id="i-wifi" viewBox="0 0 100 100">
+        <path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="50" cy="73" r="6.5" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 100 100">
+        <circle cx="43" cy="43" r="24" fill="none" stroke="currentColor" stroke-width="10"/>
+        <path d="M62 62L85 85" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 100 100">
+        <path d="M22 52L42 72L78 30" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 100 100">
+        <path d="M15 50H82M56 22L84 50L56 78" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+</svg>
+
+
+<!-- NAVBAR -->
+
+
+
+<main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+
+        <div class="hero-picture">
+
+            <div class="hero-text">
+                <span class="badge"><i></i>ISP billing portal</span>
+                <h1>Internet billing,<br><span class="gradient-text">made simple.</span></h1>
+                <p>Check your package, track your data and pay your bills, all in one secure place.</p>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+
+                <span class="pulse-ring ring1"></span>
+                <span class="pulse-ring ring2"></span>
+                <span class="pulse-ring ring3"></span>
+
+                <div class="mock mock-main">
+                    <div class="mock-head">
+                        <span class="mock-icon"><svg viewBox="0 0 100 100"><use href="#i-wifi"/></svg></span>
+                        <span>Active connections</span>
+                    </div>
+                    <div class="mock-value">1,120 <em>+12%</em></div>
+                    <div class="bars">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="mock mock-invoice">
+                    <small>Invoice #1042</small>
+                    <b>Rs. 2,500</b>
+                    <span class="pill"><svg viewBox="0 0 100 100"><use href="#i-check"/></svg>Paid</span>
+                </div>
+
+                <div class="mock mock-data">
+                    <div class="ring-chart"><span>68%</span></div>
+                    <small>Data left</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-actions">
+            <a class="btn-main" href="/plans">Get Started<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="hero-note">See our plans and pick the one that suits you</p>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="content">
+
+        <span class="eyebrow">Why NetFlow</span>
+        <h2 class="section-title">Everything you need to stay connected</h2>
+
+        <div class="features">
+
+            <div class="feature-row">
+                <div class="pic-card pic-wifi">
+                    <span class="pulse p1"></span><span class="pulse p2"></span><span class="pulse p3"></span>
+                    <svg class="pic-icon" viewBox="0 0 100 100"><use href="#i-wifi"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Reliable wireless internet</h3>
+                    <p>A strong signal travels from our tower straight to your home router, so there is no need to wait for cables in your street. Packages are available for every need, from daily browsing to video calls, online classes and streaming. Setup is quick, and the network is watched so problems get fixed fast.</p>
+                </div>
+            </div>
+
+            <div class="feature-row reverse">
+                <div class="pic-card pic-ring">
+                    <div class="ring-chart"><span>68%</span></div>
+                    <p class="mini-label">Data left</p>
+                </div>
+                <div class="feature-text">
+                    <h3>Know your data</h3>
+                    <p>Your account shows the package you use, how much data you have used and how many MBs are left. Check it at any time, so you never get a surprise when your data runs out. It also helps you decide if you need a bigger package.</p>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="pic-card pic-invoice">
+                    <p class="mini-label">Invoice #1042</p>
+                    <strong>Rs. 2,500</strong>
+                    <span class="pill"><svg viewBox="0 0 100 100"><use href="#i-check"/></svg>Paid</span>
+                    <i class="line"></i>
+                    <i class="line short"></i>
+                </div>
+                <div class="feature-text">
+                    <h3>Easy bills</h3>
+                    <p>See all your paid and unpaid bills in one place, with the amount and status of each. After you pay, your bill slip is sent straight to your WhatsApp, so you always have proof of payment. No paper slips and no visits to the office to ask about your balance.</p>
+                </div>
+            </div>
+
+            <div class="feature-row reverse" id="support">
+                <div class="pic-card pic-ticket">
+                    <p class="mini-label">Complaint #218</p>
+                    <div class="bubble">Connection issue</div>
+                    <span class="pill"><svg viewBox="0 0 100 100"><use href="#i-check"/></svg>Resolved</span>
+                </div>
+                <div class="feature-text">
+                    <h3>Quick support</h3>
+                    <p>If something goes wrong, send a complaint from your account in a few taps. Every complaint gets a number, and you can follow it until it shows as resolved. This way you always know your problem was received and is being handled.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="content" id="about">
+
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">About our website</h2>
+        <p class="lead">NetFlow helps an internet provider and its customers manage packages, data, bills and complaints online.</p>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <span class="info-icon"><svg viewBox="0 0 100 100"><use href="#i-wifi"/></svg></span>
+                <h3>For customers</h3>
+                <p>Sign in, check your package and left MBs, pay bills and send complaints.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-icon"><svg viewBox="0 0 100 100"><use href="#i-check"/></svg></span>
+                <h3>For the admin</h3>
+                <p>Add customers, suspend or activate them, track payments and reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="content">
+
+        <span class="eyebrow">Working</span>
+        <h2 class="section-title">How it works</h2>
+
+        <ol class="steps">
+            <li class="step"><span class="step-no">1</span><h3>Get Started</h3><p>See our plans and pick the package you like.</p></li>
+            <li class="step"><span class="step-no">2</span><h3>Sign in with OTP</h3><p>Choose Customer or Admin, enter your username and password, then the code sent to your phone.</p></li>
+            <li class="step"><span class="step-no">3</span><h3>See your account</h3><p>Package in use, left MBs, price and bills.</p></li>
+            <li class="step"><span class="step-no">4</span><h3>Pay and relax</h3><p>Pay your bill and get the slip on WhatsApp.</p></li>
+        </ol>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="content">
+        <div class="cta-band">
+            <h2>Ready to get started?</h2>
+            <p>See our plans and get connected today.</p>
+            <a class="btn-main" href="/plans">Get Started<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo-section">
+                <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+                <span class="brand-name">NET<b>FLOW</b></span>
+            </div>
+            <p class="footer-text">Simple internet billing for providers and their customers.</p>
+        </div>
+
+        <div>
+            <h4>Quick links</h4>
+            <a href="/about">About</a>
+            <a href="/plans">Plans</a>
+            <a href="/support">Support</a>
+        </div>
+
+        <div>
+            <h4>Help Center</h4>
+            <a href="/help">Help articles</a>
+            <a href="/help#contact">Contact info</a>
+        </div>
+
+    </div>
+
+    <small>&copy; 2026 NetFlow ISP Billing</small>
+
+</footer>
+
+
+
+
+<!-- PORTAL POPUP (opens only from Sign In) -->

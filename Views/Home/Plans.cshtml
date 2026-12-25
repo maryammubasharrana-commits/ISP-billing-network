@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Plans – NetFlow ISP Billing";
+    ViewData["Page"] = "plans";
+}
+@section Styles {
+  <link rel="stylesheet" href="~/css/public/index.css" />
+  <link rel="stylesheet" href="~/css/public/plans.css" />
+}
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <symbol id="i-wifi" viewBox="0 0 100 100">
+        <path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="50" cy="73" r="6.5" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 100 100">
+        <circle cx="43" cy="43" r="24" fill="none" stroke="currentColor" stroke-width="10"/>
+        <path d="M62 62L85 85" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 100 100">
+        <path d="M22 52L42 72L78 30" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 100 100">
+        <path d="M15 50H82M56 22L84 50L56 78" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+</svg>
+
+<main id="top" class="pl">
+  <header class="pl-hero">
+    <span>Plans &amp; pricing</span>
+    <h1>Internet plans for every home and office</h1>
+    <p>Compare our four monthly plans by speed, data and number of devices.</p>
+  </header>
+
+  <section class="pl-wrap pl-grid">
+    @foreach (var p in ISPBilling.Models.Plan.All)
+    {
+        <article class="pl-card @(p.Popular ? "pop" : "")" data-searchable>
+            @if (p.Popular) { <em>Most popular</em> }
+            <h2>@p.Name</h2>
+            <p>@p.Tagline</p>
+            <div class="pl-price">Rs @p.Price.ToString("N0") <small>/ month</small></div>
+            <b>@p.Speed &middot; @p.Data</b>
+            <ul>@foreach (var f in p.Features) { <li>@f</li> }</ul>
+        </article>
+    }
+  </section>
+
+  <section class="pl-wrap">
+    <h3>Understanding our basic plans</h3>
+    <div class="pl-text">
+      <article><h4>Basic</h4><p>An entry plan for one or two devices. It suits browsing, messaging, email and light video.</p></article>
+      <article><h4>Silver</h4><p>Made for a small family. It handles HD streaming, online classes and video calls together.</p></article>
+      <article><h4>Gold</h4><p>Our most popular choice for busy homes, with room for streaming, study, gaming and remote work.</p></article>
+      <article><h4>Premium</h4><p>The fastest plan with unlimited data, meant for heavy users, shops and small offices.</p></article>
+    </div>
+  </section>
+
+  <section class="pl-wrap">
+    <h3>Compare plans</h3>
+    <div class="pl-table"><table>
+      <thead><tr><th>Plan</th><th>Speed</th><th>Monthly data</th><th>Price (Rs.)</th></tr></thead>
+      <tbody>@foreach (var p in ISPBilling.Models.Plan.All) { <tr><td>@p.Name</td><td>@p.Speed</td><td>@p.Data</td><td>@p.Price.ToString("N0")</td></tr> }</tbody>
+    </table></div>
+  </section>
+
+  <section class="pl-wrap">
+    <h3>How our service works</h3>
+    <p class="pl-about">NetFlow is an internet service and billing website. A customer creates an account, chooses a monthly plan, pays through JazzCash and verifies the payment with an emailed code. Once the admin approves it, the account shows the plan, the data remaining and a place to send complaints. Speed (Mbps) decides how fast content loads, while data (GB) is the total you can use in a month.</p>
+  </section>
+</main>
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo-section">
+                <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+                <span class="brand-name">NET<b>FLOW</b></span>
+            </div>
+            <p class="footer-text">Simple internet billing for providers and their customers.</p>
+        </div>
+
+        <div>
+            <h4>Quick links</h4>
+            <a href="/about">About</a>
+            <a href="/plans">Plans</a>
+            <a href="/support">Support</a>
+        </div>
+
+        <div>
+            <h4>Help Center</h4>
+            <a href="/help">Help articles</a>
+            <a href="/help#contact">Contact info</a>
+        </div>
+
+    </div>
+
+    <small>&copy; 2026 NetFlow ISP Billing</small>
+
+</footer>

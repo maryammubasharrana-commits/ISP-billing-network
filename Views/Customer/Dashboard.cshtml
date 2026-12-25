@@ -1,0 +1,84 @@
+@using ISPBilling.Models
+@model Customer
+@{
+    Layout = null;
+    Plan plan = ViewBag.Plan as Plan;
+    PaymentRequest latest = ViewBag.Latest as PaymentRequest;
+    var mine = (List<Complaint>)ViewBag.Complaints;
+    string Mb(string data) => data.EndsWith(" GB") ? (long.Parse(data.Replace(" GB", "")) * 1024).ToString("N0") + " MB" : data;
+    string Left(string data) => data.EndsWith(" GB") ? Math.Max(0, long.Parse(data.Replace(" GB", "")) * 1024 - Model.UsedMb).ToString("N0") + " MB" : data;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account | NetFlow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='28' fill='%23f28c28'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/customer-dashboard.css">
+</head>
+<body>
+@await Html.PartialAsync("~/Views/Package/_CustomerNav.cshtml")
+<div class="dash">
+    <aside>
+        <a class="on" href="/customer/dashboard">Dashboard</a>
+        @if (Model.Approved) { <a href="#package">My package</a> <a href="#complaints">Complaints</a> }
+        <a href="/packages">Packages &amp; payment</a>
+        <a href="/logout">Log out</a>
+    </aside>
+    <main>
+        <h1>Welcome, @Model.Name!</h1>
+
+        @if (!Model.Approved)
+        {
+            <section class="card pending" data-searchable>
+                <h2>Your request is pending</h2>
+                @if (latest != null && latest.Status == "Paid") { <p>Your payment was submitted. Please wait for the admin to allow you in.</p> }
+                else if (latest != null && latest.Status == "Rejected") { <p>Your payment was not accepted. Please pay again.</p> <a class="btn btn-accent" href="/packages">Choose package</a> }
+                else if (latest != null && latest.Status == "Awaiting code") { <p>Enter the code we emailed to finish your payment.</p> <a class="btn btn-accent" href="/payment/verify">Enter code</a> }
+                else { <p>Choose a package and pay, then the admin will allow you in.</p> <a class="btn btn-accent" href="/packages">Choose package</a> }
+            </section>
+        }
+        else
+        {
+            <section id="package" class="tiles" data-searchable>
+                @if (plan != null)
+                {
+                    <div class="card"><small>Package using</small><b>@plan.Name</b><span>@plan.Speed</span></div>
+                    <div class="card"><small>Total MBs</small><b>@Mb(plan.Data)</b></div>
+                    <div class="card"><small>Left MBs</small><b>@Left(plan.Data)</b></div>
+                    <div class="card"><small>Price</small><b>Rs @plan.Price.ToString("N0")</b><span>per month</span></div>
+                }
+                else
+                {
+                    <div class="card"><small>Package using</small><b>None yet</b><a href="/packages">Choose a package</a></div>
+                }
+            </section>
+
+            <section class="card">
+                <h2>My bills</h2>
+                @foreach (var b in (List<Bill>)ViewBag.Bills) { <p class="ticket"><span>@b.CreatedAt.ToString("dd MMM") · @b.PlanName · Rs @b.Amount</span><b>@b.Status</b></p> }
+            </section>
+
+            <section id="complaints" class="card" data-searchable>
+                <h2>Complaints</h2>
+                @if (TempData["Error"] is string err) { <div class="alert-error">@err</div> }
+                @if (TempData["Ok"] is string ok) { <div class="notice ok">@ok</div> }
+                <form method="post" asp-controller="Customer" asp-action="Complaint">
+                    <textarea name="text" rows="4" maxlength="500" aria-label="Your complaint" placeholder="Write your complaint" required></textarea>
+                    <button class="btn btn-navy" type="submit">Submit</button>
+                </form>
+                @foreach (var c in mine) { <p class="ticket"><span>@c.Text</span><b>@c.Status</b></p> }
+            </section>
+        }
+
+        <p class="about">NetFlow is a simple internet billing website.<br>See your package and pay your bill in one place.<br>Send us a complaint any time from your account.</p>
+    </main>
+</div>
+@await Html.PartialAsync("~/Views/Shared/_SiteAbout.cshtml")
+<div class="toast" id="toast" hidden></div>
+<script src="/js/customer.js"></script>
+</body>
+</html>

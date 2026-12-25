@@ -1,0 +1,62 @@
+@using ISPBilling.Models
+@model PaymentRequest
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment received | NetFlow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='28' fill='%23f28c28'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+
+@await Html.PartialAsync("_CustomerNav")
+
+<section class="hero-section">
+    <div class="container hero-text">
+        <span class="eyebrow">Payment</span>
+        <h1>Thank you, we got it</h1>
+        <p>Your payment details are with our team now.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <ol class="flow" aria-label="Steps">
+        <li class="done"><b>&#10003;</b> Choose package</li>
+        <li class="done"><b>&#10003;</b> Payment</li>
+        <li class="on"><b>3</b> Your account</li>
+    </ol>
+
+    <div class="card done-card" data-searchable>
+        <div class="done-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2>Payment submitted</h2>
+        <p>We will check your Transaction ID and activate your <b>@Model.PlanName</b> package. Your account shows <b>pending</b> until the admin allows it.</p>
+
+        <dl class="summary">
+            <div><dt>Package</dt><dd>@Model.PlanName</dd></div>
+            <div><dt>Amount</dt><dd>Rs @Model.Amount.ToString("N0")</dd></div>
+            <div><dt>Transaction ID</dt><dd>@Model.TransactionId</dd></div>
+            <div><dt>Status</dt><dd><span class="status-pill">@Model.Status</span></dd></div>
+        </dl>
+
+        <a class="btn btn-accent btn-block" href="/customer/dashboard">Go to my account</a>
+    </div>
+
+</main>
+
+@await Html.PartialAsync("_CustomerFooter")
+
+<script src="/js/customer.js"></script>
+</body>
+</html>

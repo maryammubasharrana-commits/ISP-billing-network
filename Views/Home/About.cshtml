@@ -1,0 +1,218 @@
+@{
+    ViewData["Title"] = "About – NetFlow ISP Billing";
+    ViewData["Page"] = "about";
+}
+@section Styles { <link rel="stylesheet" href="~/css/public/about.css" /> }
+@section Scripts { <script src="~/js/public/about.js"></script> }
+
+<!-- Icon sprite (used with <use href="#i-name">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wifi" viewBox="0 0 100 100">
+    <path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="50" cy="73" r="6.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 100 100">
+    <circle cx="43" cy="43" r="24" fill="none" stroke="currentColor" stroke-width="10"/>
+    <path d="M62 62L85 85" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8M22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 10h18M7 15h4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5zM12 8v4M12 15h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ================= NAVBAR ================= -->
+
+
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">About the project</span>
+        <h1>Internet billing and network management, made simple.</h1>
+        <p>NetFlow brings subscribers, packages, invoices, equipment and support tickets together in one secure web app, so an internet provider can run daily work without spreadsheets.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#features">Explore features<svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock mock-main">
+          <div class="mock-head"><span class="mock-icon"><svg class="i"><use href="#i-wifi"/></svg></span><span>Active connections</span></div>
+          <div class="mock-value">1,120 <em>+12%</em></div>
+          <div class="bars">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="mock mock-invoice">
+          <small>Invoice #1042</small>
+          <b>Rs. 2,500</b>
+          <span class="pill"><svg class="i"><use href="#i-check"/></svg>Paid</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats-section" aria-label="Project at a glance">
+    <div class="container stats">
+      <div class="stat"><strong>7</strong><span>Admin modules</span></div>
+      <div class="stat"><strong>4</strong><span>Internet packages</span></div>
+      <div class="stat"><strong>24/7</strong><span>Online access</span></div>
+      <div class="stat"><strong>50–500</strong><span>Mbps plans</span></div>
+    </div>
+  </section>
+
+  <!-- ================= MISSION ================= -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow dark">Our purpose</span>
+        <h2>One place for everything an ISP handles every day.</h2>
+      </div>
+      <div class="prose">
+        <p>Small and mid-sized internet providers often track customers on paper, bills in Excel and complaints in chat groups. That makes it easy to miss a payment, lose a ticket.</p>
+        <p>This project solves that with a single admin dashboard. Staff can see who is paying, who is overdue and which complaints are waiting, all on one screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section section-soft" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow dark">Features</span>
+        <h2>What the system does</h2>
+        <p>Every module is built around real ISP work, from signing up a customer to closing a support ticket.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card feature">
+          <span class="f-icon"><svg class="i"><use href="#i-users"/></svg></span>
+          <h3>Customer management</h3>
+          <p>Store subscriber details, area, package and connection status (active, suspended or disconnected).</p>
+        </article>
+        <article class="card feature">
+          <span class="f-icon"><svg class="i"><use href="#i-card"/></svg></span>
+          <h3>Billing and invoices</h3>
+          <p>Generate monthly invoices, track paid, due and overdue bills, and see collection rate at a glance.</p>
+        </article>
+        <article class="card feature">
+          <span class="f-icon"><svg class="i"><use href="#i-box"/></svg></span>
+          <h3>Package plans</h3>
+          <p>Offer Basic, Silver, Gold and Premium plans with clear speed and monthly price.</p>
+        </article>
+        <article class="card feature">
+          <span class="f-icon"><svg class="i"><use href="#i-chat"/></svg></span>
+          <h3>Complaints and tickets</h3>
+          <p>Log customer issues, set priority and follow each ticket until it is resolved.</p>
+        </article>
+        <article class="card feature">
+          <span class="f-icon"><svg class="i"><use href="#i-chart"/></svg></span>
+          <h3>Reports</h3>
+          <p>Key ratios such as collection rate, active subscribers and bandwidth use, ready to print.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow dark">How it works</span>
+        <h2>From request to monthly bill</h2>
+        <p>The app follows the same steps an internet provider follows in real life.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <h3>Customer request</h3>
+          <p>A new customer asks for internet. The ISP checks that the area is covered.</p>
+        </li>
+        <li class="step">
+          <span class="step-no">2</span>
+          <h3>Package and setup</h3>
+          <p>The customer picks a plan, pays, and a technician installs and tests the connection.</p>
+        </li>
+        <li class="step">
+          <span class="step-no">3</span>
+          <h3>Account goes live</h3>
+          <p>The subscriber is added to the system as active, linked to a package and a tower.</p>
+        </li>
+        <li class="step">
+          <span class="step-no">4</span>
+          <h3>Billing and support</h3>
+          <p>Invoices are issued each month and any complaint is tracked until it is resolved.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= TECHNOLOGY ================= -->
+  <section class="section section-soft" id="tech">
+    <div class="container">
+      <div class="card">
+        <span class="eyebrow dark">Technology</span>
+        <h2 class="h-sm">Built with</h2>
+        <p class="muted">A clean MVC structure keeps data, logic and pages separate, which makes the code easy to read and extend.</p>
+        <ul class="chips">
+          <li>C#</li>
+          <li>ASP.NET Core MVC</li>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Object-Oriented Design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="cta-section">
+    <div class="container cta">
+      <div>
+        <h2>Ready to see it in action?</h2>
+        <p>Sign in to the admin dashboard to explore customers, billing and network status.</p>
+      </div>
+      <button class="btn btn-accent" data-open>Go to Sign In<svg class="i"><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="logo-section">
+      <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+      <span class="brand-name">NET<b>FLOW</b></span>
+    </div>
+    <span>&copy; 2026 NetFlow ISP Billing</span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/support">Support</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+
+
+<!-- PORTAL POPUP (opens from Sign In) -->

@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "Support – NetFlow ISP Billing";
+    ViewData["Page"] = "support";
+}
+@section Styles { <link rel="stylesheet" href="~/css/public/support.css" /> }
+@section Scripts { <script src="~/js/public/support.js"></script> }
+
+<!-- Icon sprite (used with <use href="#i-name">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wifi" viewBox="0 0 100 100">
+    <path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="50" cy="73" r="6.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 100 100">
+    <circle cx="43" cy="43" r="24" fill="none" stroke="currentColor" stroke-width="10"/>
+    <path d="M62 62L85 85" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ================= NAVBAR ================= -->
+
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-section hero-short">
+    <div class="container hero-text">
+      <span class="eyebrow">Support</span>
+      <h1>How to use the website</h1>
+      <p>A simple guide to signing in, checking your package, tracking your data and paying your bills.</p>
+      <ul class="jump">
+        <li><a href="#guide">Steps</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= STEPS ================= -->
+  <section class="section" id="guide">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow dark">Quick guide</span>
+        <h2>Get started in 7 steps</h2>
+      </div>
+      <ol class="walk">
+        <li>
+          <h3>Open the Customer Portal</h3>
+          <p>On the Home page, click <b>Get Started</b> or <b>Sign In</b>. A small window will ask you to choose a portal. Pick <b>Customer Portal</b>, because the Admin Portal is only for the internet provider’s staff.</p>
+        </li>
+        <li>
+          <h3>Sign in with a code</h3>
+          <p>Enter the username and password given to you by your internet provider. Then the website sends a code (OTP) to your phone. Type that code to finish signing in. This extra step keeps your account safe, so never share the code with anyone.</p>
+        </li>
+        <li>
+          <h3>Check your package</h3>
+          <p>After signing in, your account page shows the package you are using and its monthly price. Check it here whenever you want to be sure you are on the right plan and paying the right amount.</p>
+        </li>
+        <li>
+          <h3>Track your data</h3>
+          <p>Your account also shows how much data you have used and how many MBs are left. Look at it regularly, especially near the end of the month, so you do not run out and lose your connection by surprise.</p>
+        </li>
+        <li>
+          <h3>View your bills</h3>
+          <p>Open your bills to see every amount you have paid and any bill that is still unpaid. Each bill shows its number, amount and status, so you always know what you owe and what is already cleared.</p>
+        </li>
+        <li>
+          <h3>Pay your bill</h3>
+          <p>Choose the unpaid bill and follow the payment steps shown on the screen. Once the payment is done, your bill slip is sent to you on WhatsApp. Save that slip, because it is your proof of payment.</p>
+        </li>
+        <li>
+          <h3>Send a complaint</h3>
+          <p>If something is wrong, send a complaint from your account and keep track of it until it shows as resolved. Before you do, switch your router off for 30 seconds and turn it on again, because this fixes many small problems. If the problem stays, contact your internet provider.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-soft" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow dark">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <details class="faq"><summary>I forgot my password.</summary><p>Contact your internet provider and ask them to reset it.</p></details>
+      <details class="faq"><summary>My internet is slow. What can I do?</summary><p>Restart your router, check how much data you have left, and make sure your bill is paid. If it is still slow, contact your provider.</p></details>
+      <details class="faq"><summary>How do I know my bill is paid?</summary><p>Open your bills. A paid bill shows the status <b>Paid</b>.</p></details>
+      <details class="faq"><summary>How can I change my package?</summary><p>Contact your internet provider and tell them which plan you would like.</p></details>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="cta-section">
+    <div class="container cta">
+      <div>
+        <h2>Still need help?</h2>
+        <p>Contact your internet provider and we will be happy to assist you.</p>
+      </div>
+      <button class="btn btn-accent" data-open>Go to Sign In<svg class="i"><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="logo-section">
+      <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+      <span class="brand-name">NET<b>FLOW</b></span>
+    </div>
+    <span>&copy; 2026 NetFlow ISP Billing</span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/support">Support</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+
+
+<!-- PORTAL POPUP (opens from Sign In) -->

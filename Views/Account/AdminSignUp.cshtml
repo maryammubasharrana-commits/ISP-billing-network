@@ -1,0 +1,17 @@
+@{ ViewData["Title"] = "Admin sign up"; ViewData["Role"] = "Admin"; }
+<form action="/admin-signup" method="post" class="card form">
+  <h1>Create admin account</h1>
+  <p class="muted">We will email you a 6-digit code to verify it.</p>
+  <label>Full name<input name="name" required /></label>
+  <div class="row">
+    <label>Phone<input name="phone" type="tel" required /></label>
+    <label>Email<input name="email" type="email" required /></label>
+  </div>
+  <div class="row">
+    <label>Password<input name="password" type="password" minlength="6" required /></label>
+    <label>Confirm password<input name="confirmPassword" type="password" minlength="6" required /></label>
+  </div>
+  <label>Admin access code<input name="accessCode" type="password" required /></label>
+  <button class="btn" type="submit">Sign up as admin</button>
+  <p class="muted hint">Already have an account? <a href="/admin-login">Sign in</a><br />Not an admin? <a href="/customer-signup">Sign up as customer</a></p>
+</form>

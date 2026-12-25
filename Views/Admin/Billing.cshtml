@@ -1,0 +1,34 @@
+@using ISPBilling.Models
+@model List<Bill>
+@{
+    Layout = null;
+}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billing – NetFlow Admin</title><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='28' fill='%23f28c28'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E"><style>*{margin:0;padding:0;box-sizing:border-box}body{font:14.5px/1.5 'Segoe UI',sans-serif;background:#f5f7fa;color:#1d2b45}
+aside{position:fixed;inset:0 auto 0 0;width:240px;overflow:auto;padding:22px 14px;background:linear-gradient(#13294b,#1b3556);color:#c9d3e3}
+.logo{font-size:21px;font-weight:800;color:#fff;margin:0 8px 18px}.logo i{display:inline-block;width:14px;height:34px;width:34px;border-radius:9px;background:#f28c28;vertical-align:middle;margin-right:10px}
+small{display:block;margin:16px 10px 4px;color:#8b98b0;font-weight:700}
+aside a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}aside a.active{background:#f28c28;color:#0b1a33}
+.bw{margin:14px 8px}.bw div{height:8px;border-radius:9px;margin:8px 0;background:linear-gradient(90deg,#f28c28 68%,#34496b 68%)}
+main{margin-left:240px;padding:48px 34px}h1{font-size:30px}p{color:#52607a;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:22px;overflow-x:auto}.bar{display:flex;gap:12px;margin-bottom:16px}
+input,button{font:inherit;padding:9px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:inherit}button{cursor:pointer;font-weight:600}
+table{width:100%;min-width:560px;border-collapse:collapse}th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5}th{background:#f3f6fa;font-size:12.5px;text-transform:uppercase;color:#52607a}td button{padding:4px 10px;margin-right:6px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.primary{background:#f28c28;border-color:#f28c28;color:#0b1a33}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7cc4ec}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:20px}.stats div{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:18px;color:#52607a}.stats b{display:block;font-size:26px;color:#0b1a33}
+tbody tr:hover{background:#f8fafc}.tag{padding:3px 11px;border-radius:99px;font-size:12.5px;font-weight:700;background:#fff0dc;color:#94520b}.Paid,.Approved{background:#e0f5e8;color:#146c3a}.Rejected{background:#fde7e7;color:#a12626}
+aside a svg{width:18px;height:18px;margin-right:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2}aside a{align-items:center;justify-content:flex-start}aside a span{margin-left:auto}
+dialog{margin:auto;border:0;border-radius:16px;padding:24px;width:min(92vw,360px)}dialog::backdrop{background:#0b1a3399}dialog input{width:100%;margin-bottom:10px}
+@@media(max-width:760px){aside{position:static;width:auto}main{margin:0;padding:20px}.bar{flex-wrap:wrap}}</style></head><body><aside><div class="logo"><i><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><path d="M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="73" r="6.5" fill="#fff"/></svg></i>NetFlow</div><small>MAIN</small><a href="/admin/dashboard"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Dashboard<span></span></a><a href="/admin/customers"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-9 14-9 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6"/></svg>Customers<span></span></a><a href="/admin/billing" class=active><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18"/></svg>Billing<span></span></a><a href="/admin/packages"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Packages<span></span></a><a href="/admin/requests"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 14h5l1 3h4l1-3h5"/></svg>Requests<span></span></a><small>NETWORK</small><a href="/admin/complaints"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v6M12 17h.01"/></svg>Complaints<span></span></a><a href="/admin/reports"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports<span></span></a><small>ACCOUNT</small><a href="/admin/logout"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Log out<span></span></a></aside><main>
+@if (TempData["Ok"] is string ok) { <p><span class="tag Paid">@ok</span></p> }
+@if (TempData["Error"] is string err) { <p><span class="tag Rejected">@err</span></p> }
+<h1>Billing</h1><p>Bills are made monthly and marked paid on verification. You can also do it by hand.</p>
+@{ var people = (List<Customer>)ViewBag.Customers; }
+<div class="card"><form asp-action="Assign" method="post" class="bar">
+<select name="customerId" aria-label="Customer">@foreach (var c in people) { <option value="@c.Id">@c.Name (@(Plan.Find(c.PlanId)?.Name ?? "no package"))</option> }</select>
+<select name="planId" aria-label="Package">@foreach (var p in Plan.All) { <option value="@p.Id">@p.Name</option> }</select>
+<button class="primary">Assign package</button><button asp-action="Cancel">Cancel connection</button></form>
+<table><tr><th>Customer<th>Package<th>Amount<th>Date<th>Status<th></tr>
+@foreach (var b in Model) { <tr><td>@b.CustomerName<td>@b.PlanName<td>@b.Amount<td>@b.CreatedAt.ToString("dd MMM yyyy")<td><span class="tag @b.Status">@b.Status</span><td>
+@if (b.Status == "Unpaid") { <form asp-action="MarkPaid" asp-route-id="@b.Id" method="post"><button>Mark paid</button></form> } </tr> }</table></div>
+</main></body></html>

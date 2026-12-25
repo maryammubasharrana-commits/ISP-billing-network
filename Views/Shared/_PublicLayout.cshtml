@@ -1,0 +1,79 @@
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor Http
+@{
+    string role = Http.HttpContext.Session.GetString("Role");
+    string account = role == "Admin" ? "/admin/dashboard" : "/customer/dashboard";
+    string page = ViewData["Page"] as string ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>@ViewData["Title"]</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%230b1a33'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@@300;400;500;600;700;800&display=swap" rel="stylesheet">
+@await RenderSectionAsync("Styles", required: false)
+<link rel="stylesheet" href="~/css/public/site.css" />
+</head>
+<body data-account="@(role == null ? null : account)">
+
+<header class="navbar">
+
+    <a class="logo-section" href="/">
+        <span class="logo-img"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+        <span class="brand-name">NET<b>FLOW</b></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+        <a href="/" class="@(page == "home" ? "active" : null)" aria-current="@(page == "home" ? "page" : null)">Home</a>
+        <a href="/about" class="@(page == "about" ? "active" : null)" aria-current="@(page == "about" ? "page" : null)">About</a>
+        <a href="/plans" class="@(page == "plans" ? "active" : null)" aria-current="@(page == "plans" ? "page" : null)">Plans</a>
+        <a href="/support" class="@(page == "support" ? "active" : null)" aria-current="@(page == "support" ? "page" : null)">Support</a>
+        <a href="/help" class="@(page == "help" ? "active" : null)" aria-current="@(page == "help" ? "page" : null)">Help Center</a>
+    </nav>
+
+    <form class="search-box" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="@(ViewData["SearchHint"] ?? "Search...")" aria-label="Search this website">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-search"/></svg></button>
+    </form>
+
+    @if (role == null)
+    {
+        <button class="sign-btn" data-open>Sign In</button>
+        <button class="sign-btn alt" data-open-signup>Sign Up</button>
+    }
+    else
+    {
+        <a class="sign-btn" href="@account">My account</a>
+        <a class="sign-btn alt" href="/logout">Sign out</a>
+    }
+
+</header>
+
+@RenderBody()
+@await Html.PartialAsync("~/Views/Shared/_SiteAbout.cshtml")
+
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- SIGN IN: choose a portal -->
+<dialog id="portal">
+    <h3>Sign in as</h3>
+    <a class="btn-main block" href="/customer-login">Customer Portal</a>
+    <a class="btn-main block outline" href="/admin-login">Admin Portal</a>
+    <button class="btn-link" data-close>Cancel</button>
+</dialog>
+
+<!-- SIGN UP: choose customer or admin -->
+<dialog id="signupPortal">
+    <h3>Sign up as</h3>
+    <a class="btn-main block" href="/customer-signup">Customer</a>
+    <a class="btn-main block outline" href="/admin-signup">Admin</a>
+    <button class="btn-link" data-close>Cancel</button>
+</dialog>
+
+@await RenderSectionAsync("Scripts", required: false)
+<script src="~/js/public/site.js"></script>
+
+</body>
+</html>

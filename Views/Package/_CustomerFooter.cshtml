@@ -1,0 +1,38 @@
+@* End of every customer page: three small info boxes, then the footer. *@
+<section class="mini-section">
+    <div class="container mini-grid">
+        <div class="mini" data-searchable>
+            <h3>Fast and steady</h3>
+            <p>Stable speeds for streaming, study and work.</p>
+        </div>
+        <div class="mini" data-searchable>
+            <h3>Easy payment</h3>
+            <p>Pay with JazzCash and verify in one step.</p>
+        </div>
+        <div class="mini" data-searchable>
+            <h3>Help when you need it</h3>
+            <p>Our support team is a message away.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="logo-section" href="/">
+            <span class="logo-img">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="brand-name">NET<b>FLOW</b></span>
+        </a>
+        <nav aria-label="Footer">
+            <a href="/about">About</a>
+            <a href="/support">Support</a>
+            <a href="/help">Help Center</a>
+        </nav>
+        <small>&copy; @DateTime.Now.Year NetFlow. All rights reserved.</small>
+    </div>
+</footer>
+
+@await Html.PartialAsync("~/Views/Shared/_SiteAbout.cshtml")
+
+<div class="toast" id="toast" hidden></div>

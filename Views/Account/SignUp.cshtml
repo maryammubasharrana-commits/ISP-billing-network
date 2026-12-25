@@ -1,0 +1,18 @@
+@{ ViewData["Title"] = "Sign up"; }
+<form action="/customer-signup" method="post" class="card form">
+  <h1>Create your account</h1>
+  <p class="muted">We will email you a 6-digit code to verify it.</p>
+  <label>Full name<input name="name" required /></label>
+  <div class="row">
+    <label>Phone<input name="phone" type="tel" required /></label>
+    <label>Email<input name="email" type="email" required /></label>
+  </div>
+  <label>Address<input name="address" required /></label>
+  <label>City / location<input name="city" required /></label>
+  <div class="row">
+    <label>Password<input name="password" type="password" minlength="6" required /></label>
+    <label>Confirm password<input name="confirmPassword" type="password" minlength="6" required /></label>
+  </div>
+  <button class="btn" type="submit">Sign up</button>
+  <p class="muted hint">Already have an account? <a href="/customer-login">Sign in</a><br />Are you an admin? <a href="/admin-signup">Sign up as admin</a></p>
+</form>

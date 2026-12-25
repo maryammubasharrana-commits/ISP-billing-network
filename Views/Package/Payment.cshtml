@@ -1,0 +1,151 @@
+@using ISPBilling.Models
+@model Plan
+@{
+    Layout = null;
+    string error = ViewBag.Error as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment | NetFlow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='28' fill='%23f28c28'/%3E%3Cpath d='M37.3 59.3A18 18 0 0 1 62.7 59.3M27.4 49.4A32 32 0 0 1 72.6 49.4M17.5 39.5A46 46 0 0 1 82.5 39.5' fill='none' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='73' r='6.5' fill='white'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/customer-base.css">
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+
+@await Html.PartialAsync("_CustomerNav")
+
+<section class="hero-section">
+    <div class="container hero-text">
+        <span class="eyebrow">Payment</span>
+        <h1>Pay for your @Model.Name package</h1>
+        <p>Send the amount with JazzCash, then come back here and enter your payment details. We will email you a code.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <ol class="flow" aria-label="Steps">
+        <li class="done"><b>&#10003;</b> Choose package</li>
+        <li class="on"><b>2</b> Payment</li>
+        <li><b>3</b> Your account</li>
+    </ol>
+
+    <div class="pay-layout">
+
+        <!-- LEFT: card picture and what you are buying -->
+        <aside class="pay-left">
+            <div class="bank-card" aria-hidden="true">
+                <div class="bc-top">
+                    <span class="bc-brand">NET<b>FLOW</b></span>
+                    <span class="bc-wifi">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                    </span>
+                </div>
+                <div class="bc-chip"></div>
+                <div class="bc-plan">@Model.Name Package</div>
+                <div class="bc-bottom">
+                    <div>
+                        <small>Monthly total</small>
+                        <b>Rs @Model.Price.ToString("N0")</b>
+                    </div>
+                    <span class="bc-pay">JazzCash</span>
+                </div>
+            </div>
+
+            <dl class="card summary" data-searchable>
+                <div><dt>Package</dt><dd>@Model.Name</dd></div>
+                <div><dt>Speed</dt><dd>@Model.Speed</dd></div>
+                <div><dt>Data</dt><dd>@Model.Data</dd></div>
+                <div><dt>Total to pay</dt><dd>Rs @Model.Price.ToString("N0")</dd></div>
+            </dl>
+
+            <a class="btn-link" href="/packages">&larr; Choose a different package</a>
+        </aside>
+
+        <!-- RIGHT: how to pay, account details, verify -->
+        <section class="pay-right">
+
+            <div class="card" data-searchable>
+                <h2>How to pay</h2>
+                <p class="card-sub">Follow these steps. It takes about two minutes.</p>
+                <ol class="walk">
+                    <li>
+                        <h3>Copy our JazzCash details</h3>
+                        <p>Use the Copy buttons in the box below.</p>
+                    </li>
+                    <li>
+                        <h3>Open your JazzCash app</h3>
+                        <p>Choose <b>Send Money</b> and paste our number.</p>
+                    </li>
+                    <li>
+                        <h3>Send exactly Rs @Model.Price.ToString("N0")</h3>
+                        <p>Check that the account name matches before you confirm.</p>
+                    </li>
+                    <li>
+                        <h3>Come back and get your email code</h3>
+                        <p>Type the Transaction ID from the JazzCash message you received.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card" data-searchable>
+                <h2>Send the payment to</h2>
+                <p class="card-sub">Pay from your own JazzCash app, then return to this page.</p>
+                <div class="detail-list">
+                    <div class="detail-row">
+                        <div><small>Account name</small><b>@ViewBag.AccountName</b></div>
+                        <button type="button" class="copy" data-copy="@ViewBag.AccountName">Copy</button>
+                    </div>
+                    <div class="detail-row">
+                        <div><small>JazzCash number</small><b>@ViewBag.JazzNumber</b></div>
+                        <button type="button" class="copy" data-copy="@ViewBag.JazzNumber">Copy</button>
+                    </div>
+                    <div class="detail-row">
+                        <div><small>Amount</small><b>Rs @Model.Price.ToString("N0")</b></div>
+                        <button type="button" class="copy" data-copy="@Model.Price">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-searchable>
+                <h2>Verify your payment</h2>
+                <p class="card-sub">Paid already? Fill in these two details.</p>
+
+                <div class="alert-error" id="formError" role="alert" @(string.IsNullOrEmpty(error) ? "hidden" : "")>@error</div>
+
+                <form method="post" action="/payment" id="verifyForm" novalidate>
+                    <input type="hidden" name="plan" value="@Model.Id">
+
+                    <label class="field">Transaction ID
+                        <input type="text" name="transactionId" maxlength="20" autocomplete="off" placeholder="e.g. 3456789012" required>
+                        <small>You will find it in the JazzCash SMS or in the app history.</small>
+                    </label>
+
+                    <label class="field">Your JazzCash number
+                        <input type="tel" name="payerNumber" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="03XX XXXXXXX" required>
+                        <small>The number you paid from.</small>
+                    </label>
+
+                    <button type="submit" class="btn btn-navy btn-block">Email me the code</button>
+                    <p class="form-note">We check the Transaction ID and then activate your package.</p>
+                </form>
+            </div>
+
+        </section>
+    </div>
+
+</main>
+
+@await Html.PartialAsync("_CustomerFooter")
+
+<script src="/js/customer.js"></script>
+<script src="/js/payment.js"></script>
+</body>
+</html>
